@@ -7,7 +7,7 @@ function calcularPacote(){
 function calcularAdicionais(){
     let valorAdicionais=0;
     let adicionais=document.querySelectorAll("input[name='adicionais']");
-    for(i=0; i<adicionais.length; i++)
+    for(let i=0; i<adicionais.length; i++)
         if(adicionais[i].checked)
             valorAdicionais+=Number(adicionais[i].value);
     return valorAdicionais;
@@ -17,7 +17,7 @@ function calcularAdicionais(){
 function calcularCortesia(){
     let valorCortesia=0;
     let cortesia=document.querySelectorAll("input[name='cortesia']");
-    for(i=0; i<cortesia.length; i++)
+    for(let i=0; i<cortesia.length; i++)
         if(cortesia[i].checked)
             valorCortesia=Number(cortesia[i].value);
     return valorCortesia;
@@ -52,7 +52,7 @@ function pegarAdcionais(){
 
 function pegarCortesia(){
     let listaCortesia=document.querySelectorAll("input[name='cortesia']");
-    let cortesiaEscolhida="";
+    let cortesiaEscolhida="Nenhuma";
     if(listaCortesia[0].checked)
         cortesiaEscolhida="Não desejo cortesia";
     if(listaCortesia[1].checked)
@@ -67,6 +67,11 @@ function pegarCortesia(){
 document.getElementById("formViagem").addEventListener('submit', function(event){
 
     event.preventDefault();
+
+    if(document.querySelector("#pacotes").value === "0"){
+        alert("Por favor, selecione um pacote antes de continuar.");
+        return;
+    }
     
     let valorTotal=calcularPacote()+ calcularAdicionais() + calcularCortesia();
     let valorDescontado=calcularDesc();
