@@ -47,3 +47,52 @@ body{
 #calcularCompra:hover{
     background-color: #1a3252;
 }
+
+#resultado .card{
+    background-color: #f8fbff;
+    border: none;
+    border-radius: 20px;
+    max-width: 700px;
+    margin: auto;
+    transition: 0.3s;
+}
+
+#resultado .card:hover{
+    transform: translateY(-3px);
+}
+
+#resultado h2{
+    color: #1d3557;
+    font-weight: bold;
+}
+
+#resultado p{
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    color: #333;
+}
+
+#resultado strong{
+    color: #0d3b66;
+}
+
+#resultado hr{
+    border-top: 2px solid #9fb3c8;
+}
+
+#resultado h3{
+    background-color: #1d3557;
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+#btnFinalizar{
+    background-color: #43aa8b;
+    border: none;
+    transition: 0.3s;
+}
+
+#btnFinalizar:hover{
+   background-color: #389377;
+}

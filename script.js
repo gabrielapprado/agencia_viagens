@@ -59,12 +59,15 @@ function pegarCortesia(){
         cortesiaEscolhida="Jantar Especial"
     if(listaCortesia[2].checked)
         cortesiaEscolhida="Almoço Completo"
-    else
+    if(listaCortesia[3].checked)
         cortesiaEscolhida="Viagem a Trem"
     return cortesiaEscolhida;
 }
 
-document.getElementById("calcularCompra").addEventListener('click',function(){
+document.getElementById("formViagem").addEventListener('submit', function(event){
+
+    event.preventDefault();
+    
     let valorTotal=calcularPacote()+ calcularAdicionais() + calcularCortesia();
     let valorDescontado=calcularDesc();
     let novoTotal=valorTotal-valorDescontado;
@@ -74,8 +77,47 @@ document.getElementById("calcularCompra").addEventListener('click',function(){
     let destino=document.querySelector("#pacotes option:checked").text;
     let listaAdicionais=pegarAdcionais();
     let cortesia=pegarCortesia();
-    document.getElementById("resultado").innerHTML=`Resumo da Reserva <br> Nome: ${nome} <br> E-mail: ${email} 
-    <br> Telefone: ${telefone} <br> Destino: ${destino} <br> Adicionais: ${listaAdicionais} <br> Cortesia: ${cortesia} 
-    <br> Subtotal: ${valorTotal} <br> Desconto: ${valorDescontado} <br> TOTAL: ${novoTotal}`;
+    document.getElementById("resultado").innerHTML = `
+<div class="card mt-4 shadow p-4">
+
+    <h2 class="text-center mb-4">
+        Resumo da Reserva ✈️
+    </h2>
+
+    <p><strong>Nome:</strong> ${nome}</p>
+
+    <p><strong>E-mail:</strong> ${email}</p>
+
+    <p><strong>Telefone:</strong> ${telefone}</p>
+
+    <p><strong>Destino:</strong> ${destino}</p>
+
+    <hr>
+
+    <p><strong>Adicionais:</strong> ${listaAdicionais}</p>
+
+    <p><strong>Cortesia:</strong> ${cortesia}</p>
+
+    <hr>
+
+    <p><strong>Subtotal:</strong> 
+    R$ ${valorTotal}</p>
+
+    <p class="text-success">
+    <strong>Desconto:</strong> 
+    R$ ${valorDescontado}</p>
+
+    <h3 class="mt-4 text-center">
+        TOTAL: R$ ${novoTotal}
+    </h3>
+
+</div>
+`;
+    document.getElementById("btnFinalizar").style.display="inline-block";
 })
 
+document.getElementById("btnFinalizar").addEventListener('click', function(){
+    let nome=document.getElementById("nome").value;
+    let mensagem=window.alert("Obrigada pela preferência " + nome + "." +" Estamos preparando sua próxima aventura.")
+    document.getElementById("formViagem").reset();
+})
