@@ -1,5 +1,11 @@
+.alert{
+    background-color: #dbe7f5 !important;
+    border: none;
+}
+
 body{
     font-size: 18px;
+     background-color:  #f4f0ea;
 }
 @media(max-width:768px){
     body{
@@ -8,4 +14,36 @@ body{
     .label-mobile{
         display: none;
     }
+}
+
+.card-text{
+   font-size: clamp(0.9rem, 1vw, 1rem);
+}
+
+.card-pacote{
+    background-color: #f8fbff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border:none;
+}
+
+.card-pacote:hover{
+    transform: scale(1.03);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+.card-formulario{
+    background-color:#dfe9f5;
+    max-width: 1100px;
+}
+
+.card img{
+    height: 220px;
+    object-fit: cover;
+}
+#calcularCompra{
+    background-color: #1e3a5f;
+    border: none;
+    transition: 0.3s;
+}
+#calcularCompra:hover{
+    background-color: #1a3252;
 }
